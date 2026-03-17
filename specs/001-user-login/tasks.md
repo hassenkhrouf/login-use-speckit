@@ -25,8 +25,8 @@ description: "Task list for User Login feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize feature structure for `001-user-login` in `src/features/user-login/`
-- [ ] T002 [P] Install required dependencies: `npm install react-hook-form @hookform/resolvers zod axios`
+- [X] T001 Initialize feature structure for `001-user-login` in `src/features/user-login/`
+- [X] T002 [P] Install required dependencies: `npm install react-hook-form @hookform/resolvers zod axios`
 
 ---
 
@@ -34,9 +34,9 @@ description: "Task list for User Login feature implementation"
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T003 Setup core Axios instance equipped with interceptor placeholders in `src/shared/api/axios.ts` or `src/features/user-login/services/authService.ts`
-- [ ] T004 Define `UserCredentials`, `AuthResponse`, and `SessionState` interfaces in `src/features/user-login/types/index.ts`
-- [ ] T005 [P] Create Zod validation schema `loginSchema` encapsulating required email and minimum 8-char password logic in `src/features/user-login/validation/loginSchema.ts`
+- [X] T003 Setup core Axios instance equipped with interceptor placeholders in `src/shared/api/axios.ts` or `src/features/user-login/services/authService.ts`
+- [X] T004 Define `UserCredentials`, `AuthResponse`, and `SessionState` interfaces in `src/features/user-login/types/index.ts`
+- [X] T005 [P] Create Zod validation schema `loginSchema` encapsulating required email and minimum 8-char password logic in `src/features/user-login/validation/loginSchema.ts`
 
 **Checkpoint**: Foundation ready - base models and schemas are available
 
@@ -50,11 +50,11 @@ description: "Task list for User Login feature implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T006 [P] [US1] Build accessible base UI `Input` and `Button` components in `src/shared/ui/Button.tsx` and `src/shared/ui/Input.tsx`
-- [ ] T007 [P] [US1] Implement API call wrapper `loginUser` targeting `POST /api/auth/login` in `src/features/user-login/services/authService.ts`
-- [ ] T008 [US1] Create core `useLogin` custom hook managing the submit request and token payload in `src/features/user-login/hooks/useLogin.ts` (depends on T007)
-- [ ] T009 [US1] Implement `PasswordInput.tsx` with show/hide toggle (FR-010) in `src/features/user-login/components/PasswordInput.tsx`
-- [ ] T010 [US1] Implement `LoginForm.tsx` UI rendering the email/password fields, "Forgot password" link, and submit button in `src/features/user-login/components/LoginForm.tsx`
+- [X] T006 [P] [US1] Build accessible base UI `Input` and `Button` components in `src/shared/ui/Button.tsx` and `src/shared/ui/Input.tsx`
+- [X] T007 [P] [US1] Implement API call wrapper `loginUser` targeting `POST /api/auth/login` in `src/features/user-login/services/authService.ts`
+- [X] T008 [US1] Create core `useLogin` custom hook managing the submit request and token payload in `src/features/user-login/hooks/useLogin.ts` (depends on T007)
+- [X] T009 [US1] Implement `PasswordInput.tsx` with show/hide toggle (FR-010) in `src/features/user-login/components/PasswordInput.tsx`
+- [X] T010 [US1] Implement `LoginForm.tsx` UI rendering the email/password fields, "Forgot password" link, and submit button in `src/features/user-login/components/LoginForm.tsx`
 
 **Checkpoint**: At this point, User Story 1 is functional enough to dispatch basic login requests (unvalidated and unhandled errors).
 
@@ -68,12 +68,12 @@ description: "Task list for User Login feature implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T011 [P] [US2] Integrate `react-hook-form` and `@hookform/resolvers/zod` referencing `loginSchema` into `src/features/user-login/components/LoginForm.tsx`
-- [ ] T012 [US2] Update `useForm` settings to trigger validation on `onChange` ("blur" simulation) and "submit" events in `src/features/user-login/components/LoginForm.tsx`
-- [ ] T013 [US2] Attach inline UI field validation errors (e.g., "required", "invalid email form") under input boxes in `src/features/user-login/components/LoginForm.tsx`
-- [ ] T014 [US2] Update `useLogin.ts` error handling pipeline to surface explicit API rejection strings to the UI in `src/features/user-login/hooks/useLogin.ts`
-- [ ] T015 [US2] Render the generic "login failed" alert derived from the hook inside `src/features/user-login/components/LoginForm.tsx`
-- [ ] T016 [US2] Disable the `LoginForm` submit button and invoke a loading UI state natively while the authentication request resolves in `src/features/user-login/components/LoginForm.tsx`
+- [X] T011 [P] [US2] Integrate `react-hook-form` and `@hookform/resolvers/zod` referencing `loginSchema` into `src/features/user-login/components/LoginForm.tsx`
+- [X] T012 [US2] Update `useForm` settings to trigger validation on `onChange` ("blur" simulation) and "submit" events in `src/features/user-login/components/LoginForm.tsx`
+- [X] T013 [US2] Attach inline UI field validation errors (e.g., "required", "invalid email form") under input boxes in `src/features/user-login/components/LoginForm.tsx`
+- [X] T014 [US2] Update `useLogin.ts` error handling pipeline to surface explicit API rejection strings to the UI in `src/features/user-login/hooks/useLogin.ts`
+- [X] T015 [US2] Render the generic "login failed" alert derived from the hook inside `src/features/user-login/components/LoginForm.tsx`
+- [X] T016 [US2] Disable the `LoginForm` submit button and invoke a loading UI state natively while the authentication request resolves in `src/features/user-login/components/LoginForm.tsx`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 combined provide a secure, validated, UX-complete authentication cycle.
 
@@ -87,9 +87,9 @@ description: "Task list for User Login feature implementation"
 
 ### Implementation for User Story 3
 
-- [ ] T017 [P] [US3] Implement browser storage (localStorage/sessionStorage) getter/setter logic for the JWT inside `src/features/user-login/services/authService.ts`
-- [ ] T018 [US3] Update Axios interceptor logic to automatically attach the persistent storage token to `Authorization` headers on subsequent outbound network requests in `src/shared/api/axios.ts`
-- [ ] T019 [US3] Extract a top-level `useSession` or similar authentication context restoration logic validating token presence on initial application load in `src/features/user-login/hooks/useSession.ts`
+- [X] T017 [P] [US3] Implement browser storage (localStorage/sessionStorage) getter/setter logic for the JWT inside `src/features/user-login/services/authService.ts`
+- [X] T018 [US3] Update Axios interceptor logic to automatically attach the persistent storage token to `Authorization` headers on subsequent outbound network requests in `src/shared/api/axios.ts`
+- [X] T019 [US3] Extract a top-level `useSession` or similar authentication context restoration logic validating token presence on initial application load in `src/features/user-login/hooks/useSession.ts`
 
 **Checkpoint**: All user stories should now be independently functional including full session memory.
 
@@ -99,8 +99,8 @@ description: "Task list for User Login feature implementation"
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T020 [P] Implement responsive TailwindCSS constraints ensuring the `LoginForm` scales gracefully down to 320px screens in `src/features/user-login/components/LoginForm.tsx`
-- [ ] T021 Inject the `LoginForm.tsx` into the live application router layer under the `/login` path targeting `src/app/routes/` or equivalent top-level router.
+- [X] T020 [P] Implement responsive TailwindCSS constraints ensuring the `LoginForm` scales gracefully down to 320px screens in `src/features/user-login/components/LoginForm.tsx`
+- [X] T021 Inject the `LoginForm.tsx` into the live application router layer under the `/login` path targeting `src/app/routes/` or equivalent top-level router.
 
 ---
 
